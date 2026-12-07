@@ -1,0 +1,29 @@
+name: Refresh F.A.C.T. Explorer data
+on:
+  schedule:
+    - cron: "17 3 2 * *"   # 2nd of each month, after month-end data has settled
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build-data
+        env:
+          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
+      - run: node scripts/check-data.mjs
+      - run: npm run build
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+      - name: Commit if changed
+        run: |
+          git config user.name "fact-explorer-bot"
+          git config user.email "noreply@beyondinsights.net"
+          git add public/data/series.json
+          git diff --cached --quiet || (git commit -m "Monthly data refresh" && git push)

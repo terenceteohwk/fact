@@ -1,0 +1,4 @@
+node_modules/
+dist/
+test/dev-series.json
+test/*.png
