@@ -58,7 +58,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function api(path, params, attempt = 1) {
   const url = new URL(BASE + path);
   for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
-  const res = await fetch(url, { headers: { Authorization: `apikey ${KEY}` } });
+  url.searchParams.set("apikey", KEY);
+  const res = await fetch(url);
   const body = await res.json().catch(() => ({}));
   if ((res.status === 429 || body.code === 429) && attempt < 5) {
     await sleep(15000 * attempt);
