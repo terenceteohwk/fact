@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Asset Class Is Suitable for You? | Beyond Insights</title>
+<meta name="description" content="Find which asset class suits you in 2 minutes, then compare stocks, government bonds, currencies, virtual assets and commodities using real data in USD or MYR.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="%PAGE_URL%">
+<meta name="theme-color" content="#244884">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beyond Insights">
+<meta property="og:locale" content="en_MY">
+<meta property="og:title" content="Which Asset Class Is Suitable for You?">
+<meta property="og:description" content="Take the 2 minute check, then compare stocks, government bonds, currencies, virtual assets and commodities using real historical data. Free from Beyond Insights.">
+<meta property="og:url" content="%PAGE_URL%">
+<meta property="og:image" content="%OG_IMAGE%">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Financial Asset Comparison Toolkit by Beyond Insights">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Which Asset Class Is Suitable for You?">
+<meta name="twitter:description" content="Take the 2 minute check, then compare five asset classes using real historical data.">
+<meta name="twitter:image" content="%OG_IMAGE%">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/roboto-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="data/series.json" as="fetch" crossorigin="anonymous">
+<link rel="stylesheet" href="styles.css">
+<!--@ld-json-->
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div id="dev-banner" class="banner-dev" hidden>SAMPLE DATA FOR LAYOUT TESTING ONLY. NOT REAL MARKET DATA.</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo-link" href="https://www.beyondinsights.net"><img src="assets/logo-white.png" alt="Beyond Insights" width="390" height="88"></a>
+    <a class="hdr-link" href="https://www.beyondinsights.net">beyondinsights.net</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Financial Asset Comparison Toolkit</div>
+    <h1>Which Asset Class Is Suitable for You?</h1>
+    <p class="lead">Answer five quick questions, then compare stocks, government bonds, currencies, virtual assets and commodities using real historical data.</p>
+    <div class="hero-row">
+      <a class="btn btn-light" href="#quiz" id="start-btn">Start the check</a>
+      <span class="hero-points">2 minutes &middot; Real data in USD or MYR &middot; <a href="#learn">Learn the 5 factors</a></span>
+    </div>
+    <p class="hero-fine">For education and general reference only. Not financial advice. Beyond Insights is not a licensed financial adviser.</p>
+  </div>
+</section>
+
+<section class="block" id="quiz" aria-labelledby="quiz-h">
+  <div class="wrap">
+    <h2 class="sr-only" id="quiz-h">Take the five question check</h2>
+    <div class="card" id="quiz-card" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="block" id="results" hidden>
+  <div class="wrap">
+    <div class="card">
+      <div class="kicker">Your F.A.C.T. profile</div>
+      <h2 id="res-title">Your closest match</h2>
+      <div class="res-grid">
+        <div>
+          <div id="res-radar"></div>
+          <div class="legend" id="res-legend"></div>
+        </div>
+        <div>
+          <p id="res-copy"></p>
+          <div class="fitlist" id="fitlist"></div>
+          <p class="muted small" style="margin-top:14px">Your shape shows how accessible you need an asset to be on each of the five factors. When an asset's shape covers yours, it fits. This is a learning lens built on the F.A.C.T. Toolkit ratings. It is for reference only and is not financial advice.</p>
+          <div id="res-note"></div>
+          <p class="cta-row"><a class="btn btn-cta" href="#learn" id="to-learn">Learn the 5 factors</a><a class="btn btn-cta" href="#explorer" id="to-explorer">Compare their historical returns</a></p>
+          <p><a href="#quiz" id="retake">Retake the check</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="explorer">
+  <div class="wrap">
+    <div class="kicker">The explorer</div>
+    <h2>Compare the asset classes with real data</h2>
+    <p class="muted">Compare up to two asset classes for free. Unlock to compare all five, read the five factors guide and see the F.A.C.T. shapes.</p>
+    <div class="card">
+      <div id="data-state"><p class="muted small">Loading real market data</p></div>
+      <div id="explorer-ui" hidden>
+        <div class="controls">
+          <div>
+            <span class="ctl-label" id="lbl-assets">Asset classes</span>
+            <div class="chips" id="chips" role="group" aria-labelledby="lbl-assets"></div>
+            <div id="bond-note"></div>
+            <div class="items more-detail" id="items"></div>
+          </div>
+          <div class="ctl-row">
+            <div>
+              <span class="ctl-label" id="lbl-win">Time window</span>
+              <div class="seg" role="radiogroup" aria-labelledby="lbl-win" id="seg-win"></div>
+            </div>
+            <div>
+              <span class="ctl-label" id="lbl-cur">Currency</span>
+              <div class="seg" role="radiogroup" aria-labelledby="lbl-cur" id="seg-cur"></div>
+            </div>
+            <div class="more-detail">
+              <span class="ctl-label" id="lbl-scale">Chart scale</span>
+              <div class="seg" role="radiogroup" aria-labelledby="lbl-scale" id="seg-scale"></div>
+            </div>
+          </div>
+        </div>
+        <div id="notes"></div>
+        <h3 id="chart-title">Growth of 1,000</h3>
+        <p class="muted small" id="read-hint"></p>
+        <div class="chart-wrap" id="chart-wrap">
+          <div id="chart"></div>
+          <div class="tip" id="tip"></div>
+        </div>
+        <p class="muted small" id="chart-caption"></p>
+
+        <h3 style="margin-top:22px">In plain words</h3>
+        <div class="plain" id="plain"></div>
+        <p class="detail-row"><button class="btn btn-ghost" type="button" id="detail-btn" aria-expanded="false" aria-controls="more-detail-box">Show more detail</button></p>
+
+        <div class="more-detail" id="more-detail-box">
+          <h3 style="margin-top:14px">The numbers</h3>
+          <div class="table-scroll"><table class="stats" id="stats"></table></div>
+
+          <h3 style="margin-top:26px">What stands out</h3>
+          <div class="insights" id="insights"></div>
+        </div>
+
+        <h3 style="margin-top:26px">Their F.A.C.T. shapes</h3>
+        <p class="muted small">All five asset classes, from the Financial Asset Comparison Toolkit. A bigger, more balanced shape means more accessible for beginners.</p>
+        <div class="locked" id="pentas-box">
+          <div class="penta-row" id="pentas"></div>
+          <div class="veil" id="pentas-veil">
+            <h3>Unlock the F.A.C.T. shapes</h3>
+            <p>See the pentagon for all five asset classes side by side.</p>
+            <button class="btn btn-cta" type="button" data-open-gate>Unlock free</button>
+          </div>
+        </div>
+
+        <div class="locked more-detail" id="corr-box" style="margin-top:30px">
+          <h3>Did they move together?</h3>
+          <p class="muted small">Correlation of monthly returns. Close to 1 means they tend to move together, close to 0 means they move independently, and below 0 means they tend to move in opposite directions.</p>
+          <div id="corr"></div>
+          <div class="veil" id="corr-veil">
+            <h3>Unlock the full comparison</h3>
+            <p>See how all five asset classes moved together, and compare all of them at once.</p>
+            <button class="btn btn-cta" type="button" data-open-gate>Unlock free</button>
+          </div>
+        </div>
+        <div id="thanks"></div>
+        <p style="margin-top:22px"><button class="btn btn-ghost" type="button" id="print-btn" hidden>Save my summary as PDF</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="classes" aria-labelledby="classes-h">
+  <div class="wrap">
+    <div class="kicker">The basics</div>
+    <h2 id="classes-h">The five main asset classes in plain language</h2>
+    <p class="muted">An asset class is a group of investments that behave in similar ways. Knowing what each one is makes the comparison above easier to read.</p>
+    <ul class="class-list"><!--@classes--></ul>
+  </div>
+</section>
+
+<section class="block" id="learn">
+  <div class="wrap">
+    <div class="kicker">Learn</div>
+    <h2>The 5 Financial Market Asset Factors</h2>
+    <p class="muted">The Financial Asset Comparison Toolkit rates each asset class on five factors, from one to three stars. Assets with a bigger and relatively balanced pentagon chart area can be interpreted as more accessible and friendly for beginners.</p>
+    <div class="locked" id="learn-box">
+    <div class="card">
+      <div class="learn-grid" id="learn-grid"><!--@learn-grid--></div>
+      <h3 style="margin-top:28px">Other things to weigh</h3>
+      <p>Choosing a financial asset can be a complex decision that needs careful consideration of several factors. These five are not the only ones. Your investment goals, investment horizon, time commitment and availability may also affect your decisions. There are other dimensions too, such as the markets (country) to invest in, the trading styles and strategies that suit you best, and the financial instruments that could make some of these assets more affordable.</p>
+      <p class="muted small">Ratings follow the Financial Asset Comparison Toolkit. They are for reference only. They are not a prediction, and they are not a recommendation to buy or sell anything.</p>
+      <h3 style="margin-top:22px">The ratings at a glance</h3>
+      <p class="muted small">Three stars is the most accessible, one star the most demanding.</p>
+      <div class="table-scroll"><table class="stats" id="learn-table"><!--@learn-table--></table></div>
+    </div>
+    <div class="veil" id="learn-veil">
+      <h3>Unlock the five factors guide</h3>
+      <p>Read what each factor means, how the toolkit rates it, and how every asset class scores. Free with your first name and email.</p>
+      <button class="btn btn-cta" type="button" data-open-gate>Unlock free</button>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="kicker">Questions</div>
+    <h2 id="faq-h">Frequently asked questions</h2>
+    <div class="card faq"><!--@faq--></div>
+  </div>
+</section>
+</main>
+
+<footer class="disclaimer">
+  <div class="wrap">
+    <h3>Important to know</h3>
+    <p>This tool is provided by Beyond Insights for education and general reference only. It is not financial, investment, legal or tax advice, and it is not an offer, invitation or recommendation to buy, sell or hold any asset or product. Beyond Insights is not a licensed financial adviser.</p>
+    <p>The results of the check are based on your answers to five general questions. They do not take into account your personal objectives, financial situation or needs. Past performance is not indicative of future performance. Every asset class shown can fall in value, and you can lose some or all of the money you put in.</p>
+    <p>Historical figures come from third-party data sources and may contain errors or omissions. Examples such as SPY, QQQ and AAPL are shown only to illustrate how each asset class has behaved. They are not recommendations.</p>
+    <p id="fx-note-foot"></p>
+    <p>In Malaysia, please check that anyone offering you an investment product or service is licensed or authorised. You can use the Securities Commission Malaysia Investor Alert List and Investment Checker, and the Bank Negara Malaysia Financial Consumer Alert List. Please consider your own situation and speak with a licensed professional before you make any investment decision.</p>
+    <details>
+      <summary>How the numbers are calculated</summary>
+      <p id="method"></p>
+    </details>
+    <p class="small" id="source-line"></p>
+    <p class="small">&copy; Beyond Insights. <a href="https://www.beyondinsights.net">beyondinsights.net</a></p>
+  </div>
+</footer>
+
+<dialog id="gate" aria-labelledby="gate-title">
+  <form class="dlg" id="gate-form" method="dialog" novalidate>
+    <h3 id="gate-title">Unlock the full toolkit</h3>
+    <p class="muted">Compare all five asset classes together, read the five factors guide, see the F.A.C.T. shapes and the correlation view, and receive the F.A.C.T. Toolkit by email.</p>
+    <label for="g-name">First name</label>
+    <input type="text" id="g-name" name="firstName" autocomplete="given-name" required>
+    <label for="g-email">Email</label>
+    <input type="email" id="g-email" name="email" autocomplete="email" required>
+    <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="check"><input type="checkbox" id="g-consent" required>
+      <span>I agree that Beyond Insights may email me the toolkit and related education. I can unsubscribe at any time.</span></label>
+    <p class="err" id="g-err" role="alert"></p>
+    <div class="dlg-actions">
+      <button class="btn btn-cta" type="submit" id="g-submit">Unlock</button>
+      <button class="link-btn" type="button" id="g-cancel">Not now</button>
+    </div>
+  </form>
+</dialog>
+
+<noscript><div class="wrap"><p class="note warn">The check and the explorer need JavaScript. The guides on this page can still be read without it.</p></div></noscript>
+<script src="config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

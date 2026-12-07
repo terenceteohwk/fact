@@ -1,0 +1,18 @@
+{
+  "type": "module",
+  "private": true,
+  "name": "fact-explorer",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build-data": "node scripts/build-data.mjs",
+    "check-data": "node scripts/check-data.mjs",
+    "build": "node scripts/build-site.mjs",
+    "start": "node server.mjs",
+    "start:src": "node server.mjs --src",
+    "build:php": "node scripts/build-site.mjs --php"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
